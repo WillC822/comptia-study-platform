@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CompTIA Study Deck — A+ / Security+ / SecAI+</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --bg:#0f1420; --panel:#171d2b; --panel2:#1e2637; --border:#2a3347;
+  --text:#e8ecf4; --sub:#94a3b8; --accent:#5b8cff; --good:#3ecf8e; --bad:#ff5d6c; --warn:#ffb84d;
+  --aplus:#3ecf8e; --secplus:#5b8cff; --secai:#c084fc;
+}
+*{box-sizing:border-box;}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);}
+header{padding:18px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+header h1{font-size:18px;margin:0;font-weight:600;}
+header .sub{color:var(--sub);font-size:12.5px;}
+.container{max-width:980px;margin:0 auto;padding:20px 16px 60px;}
+.certbar{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;}
+.certbtn{flex:1;min-width:140px;padding:12px 14px;border-radius:10px;border:1px solid var(--border);background:var(--panel);color:var(--text);cursor:pointer;font-size:13.5px;font-weight:600;text-align:left;position:relative;}
+.certbtn small{display:block;font-weight:400;color:var(--sub);margin-top:3px;font-size:11px;}
+.certbtn.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset;}
+.certbtn .dot{position:absolute;top:12px;right:12px;width:8px;height:8px;border-radius:50%;}
+.modebar{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap;}
+.modebtn{padding:9px 14px;border-radius:8px;border:1px solid var(--border);background:var(--panel);color:var(--sub);cursor:pointer;font-size:13px;}
+.modebtn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:16px;}
+.domainfilter{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
+.chip{padding:5px 10px;border-radius:999px;border:1px solid var(--border);font-size:12px;cursor:pointer;color:var(--sub);background:var(--panel2);}
+.chip.on{color:#fff;background:var(--accent);border-color:var(--accent);}
+.statsgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px;}
+.statbox{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center;}
+.statbox .num{font-size:20px;font-weight:700;}
+.statbox .lbl{font-size:11px;color:var(--sub);margin-top:2px;}
+/* Flashcard */
+.flashwrap{perspective:1200px;height:260px;margin-bottom:14px;}
+.flashcard{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s;cursor:pointer;}
+.flashcard.flipped{transform:rotateY(180deg);}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;border:1px solid var(--border);background:var(--panel2);display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font-size:17px;line-height:1.5;}
+.face.back{transform:rotateY(180deg);background:#1a2a22;}
+.face .domtag{position:absolute;top:10px;left:14px;font-size:10.5px;color:var(--sub);text-transform:uppercase;letter-spacing:.05em;}
+.ratebar{display:flex;gap:8px;}
+.ratebar button{flex:1;padding:12px;border-radius:10px;border:none;font-weight:600;cursor:pointer;font-size:13px;color:#fff;}
+.r-again{background:var(--bad);} .r-hard{background:var(--warn);color:#241a00;} .r-good{background:var(--good);color:#04140c;} .r-easy{background:var(--accent);}
+.hint{color:var(--sub);font-size:12px;text-align:center;margin-bottom:10px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;}
+.typemode-toggle{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:12px;color:var(--sub);}
+.typeanswerrow{display:flex;gap:8px;margin-bottom:10px;}
+.typeanswerrow input[type=text]{flex:1;margin-bottom:0;}
+.flashcard.correct-answer .face{box-shadow:0 0 0 2px var(--good) inset;}
+.flashcard.wrong-answer .face{box-shadow:0 0 0 2px var(--bad) inset;}
+/* MCQ / Scenario */
+.qtext{font-size:15.5px;margin-bottom:14px;line-height:1.5;}
+.scenariobox{background:var(--panel2);border-left:3px solid var(--secai);padding:10px 14px;border-radius:8px;margin-bottom:12px;font-size:13.5px;color:var(--sub);}
+.optlist{display:flex;flex-direction:column;gap:8px;margin-bottom:12px;}
+.opt{padding:12px 14px;border-radius:10px;border:1px solid var(--border);background:var(--panel2);cursor:pointer;font-size:14px;}
+.opt:hover{border-color:var(--accent);}
+.opt.correct{border-color:var(--good);background:#123322;}
+.opt.wrong{border-color:var(--bad);background:#33141a;}
+.explain{background:var(--panel2);border-radius:10px;padding:12px 14px;font-size:13px;color:var(--sub);margin-bottom:12px;display:none;}
+.nextbtn{padding:10px 18px;border-radius:8px;border:none;background:var(--accent);color:#fff;font-weight:600;cursor:pointer;}
+/* Matching */
+.matchgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.matchcol .mitem{padding:10px 12px;border-radius:9px;border:1px solid var(--border);background:var(--panel2);margin-bottom:8px;cursor:pointer;font-size:13.5px;}
+.matchcol .mitem.selected{border-color:var(--accent);background:#1c2740;}
+.matchcol .mitem.matched{opacity:.35;pointer-events:none;border-color:var(--good);}
+.matchcol .mitem.wrongflash{animation:shake .3s;border-color:var(--bad);}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* Import/add */
+textarea{width:100%;min-height:100px;background:var(--panel2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:10px;font-family:monospace;font-size:12.5px;}
+input[type=text],select{width:100%;padding:9px 10px;border-radius:8px;border:1px solid var(--border);background:var(--panel2);color:var(--text);font-size:13px;margin-bottom:8px;}
+label{font-size:12px;color:var(--sub);display:block;margin-bottom:3px;margin-top:8px;}
+.btnrow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
+button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--border);padding:9px 14px;border-radius:8px;cursor:pointer;font-size:13px;}
+button.primary{background:var(--accent);color:#fff;border:none;padding:9px 14px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;}
+.small{font-size:11.5px;color:var(--sub);}
+.emptystate{text-align:center;color:var(--sub);padding:40px 10px;}
+.badge{display:inline-block;background:var(--panel2);border:1px solid var(--border);border-radius:6px;padding:2px 7px;font-size:10.5px;color:var(--sub);margin-left:6px;}
+h3{font-size:14px;margin:0 0 10px;}
+.msg{font-size:12.5px;padding:8px 10px;border-radius:8px;margin-top:8px;}
+.msg.ok{background:#123322;color:var(--good);}
+.msg.err{background:#33141a;color:var(--bad);}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>CompTIA Study Deck</h1><div class="sub">Flashcards · Multiple Choice · Matching · Scenarios · Spaced Repetition</div></div>
+  <div class="sub" id="streakLabel"></div>
+</header>
+<div class="container">
+
+  <div class="certbar" id="certBar"></div>
+  <div class="statsgrid" id="statsGrid"></div>
+  <div class="modebar" id="modeBar"></div>
+  <div class="domainfilter" id="domainFilter"></div>
+
+  <div class="panel" id="mainPanel"></div>
+
+  <div class="panel" id="managePanel">
+    <h3>Add / Import Questions <span class="badge">saved to this browser</span></h3>
+    <div class="btnrow" style="margin-bottom:12px;">
+      <button class="secondary" onclick="toggleSection('addForm')">＋ Add a question</button>
+      <button class="secondary" onclick="toggleSection('importForm')">⇩ Import JSON</button>
+      <button class="secondary" onclick="exportCurrentCert()">⇧ Export current cert (JSON)</button>
+      <button class="secondary" onclick="downloadTemplate()">Download CSV template (flashcards/MCQ)</button>
+      <label style="margin:0;"><input type="file" id="csvFile" accept=".csv" style="display:none" onchange="handleCsvFile(event)"><button class="secondary" onclick="document.getElementById('csvFile').click()">Import CSV</button></label>
+    </div>
+
+    <div id="addForm" style="display:none;">
+      <label>Question type</label>
+      <select id="addType" onchange="renderAddForm()">
+        <option value="flashcard">Flashcard</option>
+        <option value="mcq">Multiple Choice</option>
+        <option value="scenario">Scenario</option>
+      </select>
+      <div id="addFormFields"></div>
+      <div class="btnrow"><button class="primary" onclick="submitAddForm()">Save question</button></div>
+      <div id="addMsg"></div>
+    </div>
+
+    <div id="importForm" style="display:none;">
+      <p class="small">Paste a JSON array of question objects. Schema: <code>{"type":"flashcard|mcq|scenario|matching","domain":"...","front":"...","back":"...","q":"...","options":["a","b","c","d"],"answer":0,"explanation":"...","scenario":"...","pairs":[{"term":"..","def":".."}]}</code></p>
+      <textarea id="importText" placeholder='[{"type":"flashcard","domain":"Networking","front":"...","back":"..."}]'></textarea>
+      <div class="btnrow"><button class="primary" onclick="importJSON()">Import</button></div>
+      <div id="importMsg"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ================= DATA ================= */
+const CERTS = {
+aplus: {name:"A+", color:"var(--aplus)", full:"CompTIA A+ (220-1201/1202)",
+ domains:["Mobile Devices & Hardware","Networking","Virtualization & Cloud Computing","Operating Systems","Security","Troubleshooting & Operational Procedures"],
+ cards:[
+  {id:"ap-f1",domain:"Mobile Devices & Hardware",front:"What port/connector charges most modern Android phones and many laptops?",back:"USB-C"},
+  {id:"ap-f2",domain:"Mobile Devices & Hardware",front:"What type of RAM is used in most modern laptops due to space constraints?",back:"SO-DIMM (Small Outline DIMM)"},
+  {id:"ap-f3",domain:"Mobile Devices & Hardware",front:"What component converts AC power to DC for a desktop PC?",back:"Power Supply Unit (PSU)"},
+  {id:"ap-f4",domain:"Mobile Devices & Hardware",front:"Which drive interface offers the fastest consumer SSD speeds via PCIe lanes?",back:"NVMe (M.2)"},
+  {id:"ap-f5",domain:"Mobile Devices & Hardware",front:"What technology lets a phone pay wirelessly by tapping a terminal?",back:"NFC (Near Field Communication)"},
+  {id:"ap-f6",domain:"Networking",front:"What port does HTTPS use?",back:"443"},
+  {id:"ap-f7",domain:"Networking",front:"What port does HTTP use?",back:"80"},
+  {id:"ap-f8",domain:"Networking",front:"What protocol resolves domain names to IP addresses?",back:"DNS"},
+  {id:"ap-f9",domain:"Networking",front:"What device operates at Layer 2 and forwards traffic based on MAC address?",back:"Switch"},
+  {id:"ap-f10",domain:"Networking",front:"What protocol automatically assigns IP addresses to devices on a network?",back:"DHCP"},
+  {id:"ap-f11",domain:"Virtualization & Cloud Computing",front:"What software layer allows multiple VMs to run on one physical host?",back:"Hypervisor"},
+  {id:"ap-f12",domain:"Virtualization & Cloud Computing",front:"What is a Type 1 hypervisor also called?",back:"Bare-metal hypervisor"},
+  {id:"ap-f13",domain:"Virtualization & Cloud Computing",front:"What cloud model provides the OS/runtime so you just deploy apps?",back:"PaaS (Platform as a Service)"},
+  {id:"ap-f14",domain:"Virtualization & Cloud Computing",front:"What cloud service model gives full control over virtual servers (OS included)?",back:"IaaS (Infrastructure as a Service)"},
+  {id:"ap-f15",domain:"Virtualization & Cloud Computing",front:"What term describes automatically scaling cloud resources up/down with demand?",back:"Elasticity / auto-scaling"},
+  {id:"ap-f16",domain:"Operating Systems",front:"Which Windows tool lets you view/manage running processes and resource usage?",back:"Task Manager"},
+  {id:"ap-f17",domain:"Operating Systems",front:"What command-line tool displays and configures IP settings on Windows?",back:"ipconfig"},
+  {id:"ap-f18",domain:"Operating Systems",front:"What Linux command lists directory contents?",back:"ls"},
+  {id:"ap-f19",domain:"Operating Systems",front:"What file system is standard for modern Windows installations?",back:"NTFS"},
+  {id:"ap-f20",domain:"Operating Systems",front:"What Linux/macOS command changes file permissions?",back:"chmod"},
+  {id:"ap-f21",domain:"Security",front:"What term describes tricking a person into giving up credentials or access?",back:"Social engineering"},
+  {id:"ap-f22",domain:"Security",front:"What is malware that encrypts files and demands payment?",back:"Ransomware"},
+  {id:"ap-f23",domain:"Security",front:"What physical security control restricts building access via badge/PIN?",back:"Access control (badge reader)"},
+  {id:"ap-f24",domain:"Security",front:"What is the principle of giving users only the access they need?",back:"Principle of least privilege"},
+  {id:"ap-f25",domain:"Security",front:"What security practice destroys data on drives before disposal?",back:"Data destruction/wiping (shredding, degaussing)"},
+  {id:"ap-f26",domain:"Troubleshooting & Operational Procedures",front:"What is the first step in CompTIA's troubleshooting methodology?",back:"Identify the problem"},
+  {id:"ap-f27",domain:"Troubleshooting & Operational Procedures",front:"What should you always do before opening a PC case?",back:"Disconnect power / practice ESD safety"},
+  {id:"ap-f28",domain:"Troubleshooting & Operational Procedures",front:"What strap prevents electrostatic discharge damage to components?",back:"Anti-static/ESD wrist strap"},
+  {id:"ap-f29",domain:"Troubleshooting & Operational Procedures",front:"What should be updated after resolving an IT incident?",back:"Ticket/incident documentation (root cause & resolution)"},
+  {id:"ap-f30",domain:"Troubleshooting & Operational Procedures",front:"What is 'change management' in IT operations?",back:"A formal process for planning, approving, and documenting changes to systems"}
+ ],
+ mcqs:[
+  {id:"ap-m1",domain:"Mobile Devices & Hardware",q:"A technician needs to install an M.2 NVMe SSD. Which bus does it primarily use for top speed?",options:["SATA III","PCIe","USB 3.0","IDE"],answer:1,explanation:"NVMe SSDs use PCIe lanes directly, bypassing SATA's bottleneck."},
+  {id:"ap-m2",domain:"Mobile Devices & Hardware",q:"Which mobile connector is reversible and used for charging/data on most current Android and many Apple devices?",options:["Micro-USB","Lightning","USB-C","Mini-USB"],answer:2,explanation:"USB-C is reversible and now standard across most modern devices."},
+  {id:"ap-m3",domain:"Mobile Devices & Hardware",q:"What should you do first when you notice a laptop battery is swollen?",options:["Charge it fully first","Handle carefully and dispose per hazmat procedure","Puncture it to release gas","Store it in original packaging"],answer:1,explanation:"Swollen lithium batteries are a fire/chemical hazard and need careful handling and proper disposal."},
+  {id:"ap-m4",domain:"Mobile Devices & Hardware",q:"Which RAM technology is the current-generation standard for new high-performance builds?",options:["DDR3","DDR4","DDR5","DDR2"],answer:2,explanation:"DDR5 is the current generation for new builds, offering higher bandwidth than DDR4."},
+  {id:"ap-m5",domain:"Networking",q:"Which port does SSH use by default?",options:["21","22","23","25"],answer:1,explanation:"Port 22 is the default for SSH."},
+  {id:"ap-m6",domain:"Networking",q:"A device that connects two different networks and forwards packets based on IP address operates at which OSI layer?",options:["Layer 1","Layer 2","Layer 3","Layer 4"],answer:2,explanation:"Routers operate at Layer 3 (Network layer), forwarding based on IP address."},
+  {id:"ap-m7",domain:"Networking",q:"Which wireless standard offers the fastest current speeds, primarily in 5GHz/6GHz bands?",options:["802.11n","802.11ac","802.11ax (Wi-Fi 6)","802.11g"],answer:2,explanation:"Wi-Fi 6 (802.11ax) is the current-generation high-throughput standard."},
+  {id:"ap-m8",domain:"Networking",q:"What port does SMTP use for outbound email by default?",options:["110","143","25","443"],answer:2,explanation:"SMTP uses port 25 by default (587 for authenticated submission)."},
+  {id:"ap-m9",domain:"Virtualization & Cloud Computing",q:"Which hypervisor type runs directly on hardware without a host OS?",options:["Type 2","Type 1","Container engine","Emulator"],answer:1,explanation:"Type 1 (bare-metal) hypervisors run directly on hardware."},
+  {id:"ap-m10",domain:"Virtualization & Cloud Computing",q:"Which cloud model means 'someone else manages everything, you just use the software'?",options:["IaaS","PaaS","SaaS","DaaS"],answer:2,explanation:"SaaS delivers ready-to-use software; the provider manages everything underneath."},
+  {id:"ap-m11",domain:"Virtualization & Cloud Computing",q:"What is the main benefit of a VM snapshot?",options:["Permanent offsite backup","Point-in-time rollback capability","Increases VM performance","Replaces need for antivirus"],answer:1,explanation:"Snapshots let you roll a VM back to a prior state; they aren't a substitute for real backups."},
+  {id:"ap-m12",domain:"Virtualization & Cloud Computing",q:"What resource constraint most commonly limits how many VMs a host can run?",options:["Monitor resolution","RAM and CPU capacity","Keyboard layout","Case size"],answer:1,explanation:"VMs share the host's RAM and CPU, which is the practical limiting factor."},
+  {id:"ap-m13",domain:"Operating Systems",q:"Which Windows utility checks a disk for file system errors?",options:["chkdsk","ipconfig","sfc","diskpart"],answer:0,explanation:"chkdsk scans and can repair file system errors on a disk."},
+  {id:"ap-m14",domain:"Operating Systems",q:"Which command repairs corrupted Windows system files?",options:["chkdsk","sfc /scannow","diskpart","format"],answer:1,explanation:"System File Checker (sfc /scannow) restores corrupted protected system files."},
+  {id:"ap-m15",domain:"Operating Systems",q:"What Linux command shows your current directory path?",options:["cd","pwd","ls","dir"],answer:1,explanation:"pwd prints the working directory path."},
+  {id:"ap-m16",domain:"Operating Systems",q:"Which Windows Recovery Environment tool rebuilds boot configuration data?",options:["bootrec","regedit","gpupdate","netstat"],answer:0,explanation:"bootrec repairs the master boot record/boot configuration data."},
+  {id:"ap-m17",domain:"Security",q:"An employee is tricked into wiring money after a fake 'CEO' email. This is an example of:",options:["Phishing/BEC","DDoS","Brute force","SQL injection"],answer:0,explanation:"Business Email Compromise (BEC) is a targeted phishing scam impersonating an executive."},
+  {id:"ap-m18",domain:"Security",q:"Which malware type replicates itself across a network without user action?",options:["Trojan","Worm","Spyware","Rootkit"],answer:1,explanation:"Worms self-replicate and spread across networks without needing a host file or user action."},
+  {id:"ap-m19",domain:"Security",q:"What is best practice for a departing employee's account?",options:["Leave it active 30 days","Disable/delete immediately upon departure","Change only the password","Do nothing"],answer:1,explanation:"Accounts should be disabled/removed promptly to prevent unauthorized access."},
+  {id:"ap-m20",domain:"Security",q:"Which of these is a physical security control?",options:["Firewall","Mantrap","Antivirus","VPN"],answer:1,explanation:"A mantrap is a physical two-door access control; the others are technical controls."},
+  {id:"ap-m21",domain:"Troubleshooting & Operational Procedures",q:"After identifying a problem, what's the next step in CompTIA's troubleshooting methodology?",options:["Implement the fix","Establish a theory of probable cause","Document findings","Verify full system functionality"],answer:1,explanation:"Step 2 is establishing a theory of probable cause before testing it."},
+  {id:"ap-m22",domain:"Troubleshooting & Operational Procedures",q:"What is the last step of the troubleshooting methodology?",options:["Establish a theory","Document findings/outcomes","Test the theory","Escalate"],answer:1,explanation:"Documenting findings, actions, and outcomes is the final step."},
+  {id:"ap-m23",domain:"Troubleshooting & Operational Procedures",q:"Which practice protects components from static electricity during hardware work?",options:["Wearing gloves","ESD strap and mat","Working near water","Using a metal desk"],answer:1,explanation:"An ESD wrist strap and mat safely ground you and the workspace."},
+  {id:"ap-m24",domain:"Troubleshooting & Operational Procedures",q:"What's the purpose of a change management process?",options:["Skip documentation to move faster","Control and record changes to reduce risk","Only applies to hardware changes","Replace incident tickets"],answer:1,explanation:"Change management formally plans, approves, and documents changes to reduce risk."},
+  {id:"ap-m25",domain:"Mobile Devices & Hardware",q:"Which of the following would be the best technology for a device to wirelessly connect to a speaker?",options:["Wi-Fi","NFC","5G","Bluetooth"],answer:3,explanation:"Bluetooth is the standard short-range wireless protocol for pairing speakers/headphones to a device."},
+  {id:"ap-m26",domain:"Mobile Devices & Hardware",q:"A technician needs to install the appropriate RAM for a performance-intensive gaming desktop computer. Which of the following technologies will the technician most likely select?",options:["Non-ECC","Single channel","Registered","DDR5"],answer:3,explanation:"DDR5 is the current-generation RAM standard offering the highest bandwidth for performance-intensive builds like gaming desktops."},
+  {id:"ap-m27",domain:"Mobile Devices & Hardware",q:"Which of the following cable types is used to connect a display?",options:["DVI","RJ45","SATA","USB 1.1"],answer:0,explanation:"DVI is a video/display interface; RJ45 is networking, SATA is storage, USB 1.1 is a legacy peripheral data cable."},
+  {id:"ap-m28",domain:"Mobile Devices & Hardware",q:"Which of the following is used to register inputs on a touch-screen monitor?",options:["Inverter","Digitizer","OLED","LCD"],answer:1,explanation:"The digitizer is the touch-sensitive layer that registers finger/stylus input on a touchscreen."},
+  {id:"ap-m29",domain:"Virtualization & Cloud Computing",q:"A financial organization wants to establish an exclusive cloud instance. Which of the following cloud models should the organization adopt?",options:["Hybrid","Community","Private","Public"],answer:2,explanation:"A private cloud is dedicated to a single organization, unlike public (shared) or community (shared among similar orgs) models."},
+  {id:"ap-m30",domain:"Troubleshooting & Operational Procedures",q:"A user's computer displays the wrong time. Turning it off and on doesn't help, and manually correcting the time only holds for about a day before it's wrong again. Which of the following is most likely causing the issue?",options:["Unseated RAM","Power cable","CMOS battery","Video card"],answer:2,explanation:"A failing CMOS battery can't retain BIOS time/date settings, causing the clock to drift or reset after power loss."},
+  {id:"ap-m31",domain:"Mobile Devices & Hardware",q:"A customer uses a previously configured smartphone to interact with a payment terminal to purchase an item. Which of the following technologies is the smartphone using?",options:["RFID","NFC","802.11","Bluetooth"],answer:1,explanation:"NFC (Near Field Communication) enables tap-to-pay at payment terminals over very short range."},
+  {id:"ap-m32",domain:"Troubleshooting & Operational Procedures",q:"A user's mobile phone has stopped charging. The technician first inspects the port for dirt or debris. Which of the following steps should the technician perform next to diagnose the issue?",options:["Restart the phone.","Restore the phone to factory defaults.","Try a known-good cable.","Send the phone to the vendor for replacement.","Replace the charging port."],answer:2,explanation:"After ruling out port debris, swapping in a known-good cable isolates whether the cable itself is faulty before assuming the port or phone needs replacement."},
+  {id:"ap-m33",domain:"Security",q:"A user reports slow internet browsing. The technician finds high CPU and memory usage, and pop-ups occur every minute. Which of the following should the technician do next?",options:["Escalate to the network team to check end-to-end connectivity.","Download and install the latest drivers.","Update the anti-malware signatures and scan the system.","Check the wireless settings and validate the DHCP configuration."],answer:2,explanation:"High CPU/memory with frequent pop-ups is a classic symptom of malware/adware infection; updating signatures and scanning addresses the likely root cause before escalating."},
+  {id:"ap-m34",domain:"Mobile Devices & Hardware",q:"A user brings their laptop to the local IT technician due to slow charging. The technician tries a different AC adapter, but it does not fix the issue. Which of the following components should the technician replace next?",options:["Battery","RAM","TPM","Motherboard"],answer:0,explanation:"Since a different adapter didn't fix slow charging, the battery itself is the next most likely culprit."},
+  {id:"ap-m35",domain:"Operating Systems",q:"A user cannot access company resources on their new workstation that they could access on their prior workstation. Which of the following actions should a technician take to fix the issue?",options:["Provide the user with the administrator account.","Disable the firewall on the workstation.","Join the workstation to the company's domain.","Enable facial recognition on the workstation."],answer:2,explanation:"Domain-joined workstations inherit group policies and access rights to company resources; a workgroup machine won't have those permissions."},
+  {id:"ap-m36",domain:"Troubleshooting & Operational Procedures",q:"An IT support specialist is preparing to migrate a critical application. This migration will impact operations during the maintenance window. Which of the following would help the specialist determine the potential impact to the business as part of the change management process?",options:["End user acceptance","Risk assessment","Manager approval","Peer review"],answer:1,explanation:"A risk assessment as part of change management evaluates the potential business impact of a change before it's approved."},
+  {id:"ap-m37",domain:"Security",q:"Which of the following is a type of malware designed to record a user's credentials and other entries?",options:["Keylogger","Trojan","Ransomware","Rootkit"],answer:0,explanation:"A keylogger specifically records keystrokes/credentials; ransomware encrypts data, rootkits hide their presence, and Trojans disguise as legitimate software."},
+  {id:"ap-m38",domain:"Troubleshooting & Operational Procedures",q:"A team member shares a link to an online slide deck so other team members can add to the presentation, but the link does not work for any of the other team members. Which of the following should the team check first?",options:["Version history","Web browser compatibility","Viewing and sharing permissions","License management"],answer:2,explanation:"If a link fails for other users specifically, sharing/permission settings are the most likely first thing to check before browser compatibility or licensing."},
+  {id:"ap-m39",domain:"Security",q:"A user is purposely deleting files and folders containing company information. Which of the following describes this attack?",options:["Whaling","On-path attack","Insider threat","Spoofing"],answer:2,explanation:"An authorized user intentionally destroying company data is an insider threat, regardless of technical sophistication."},
+  {id:"ap-m40",domain:"Security",q:"A technician is reviewing malicious activity on a machine. The timestamp information shows this activity takes place overnight. Which of the following should the technician do to prevent further occurrences?",options:["Disable guest accounts.","Restrict log-in times.","Apply an account expiration date.","Enable screensaver locks."],answer:1,explanation:"Restricting login hours prevents legitimate accounts from being used for malicious activity outside normal working hours."},
+  {id:"ap-m41",domain:"Operating Systems",q:"Which of the following best describes what happens when an OS reaches the EOL date?",options:["Users are unable to log on.","Users cannot purchase the OS.","Security updates are not released.","New drivers must be installed."],answer:2,explanation:"Reaching End of Life (EOL) means the vendor stops releasing security patches, not that the OS stops functioning or can't be purchased."},
+  {id:"ap-m42",domain:"Troubleshooting & Operational Procedures",q:"A technician is replacing a laptop's motherboard that is covered by a warranty and must return the faulty motherboard to the manufacturer. Which of the following should the technician do after removing the old motherboard and installing the new one?",options:["Connect an ESD wrist strap to a grounded connection point.","Remove the battery and AC adapter from the laptop.","Use compressed air to clean out any loose debris or dirt from inside the laptop.","Place the old component in an antistatic bag for shipping."],answer:3,explanation:"Returned warranty components should be placed in an antistatic bag to prevent ESD damage during shipping."},
+  {id:"ap-m43",domain:"Troubleshooting & Operational Procedures",q:"An IT help desk project that was to be completed in three days after work hours for another department is now two days overdue, and the department leader is upset and wants to know when it will be completed. Which of the following is the best approach in this scenario?",options:["Escalate to the management team without talking to the department leader.","Ask for an extension to the deadline.","Apologize for the delay and offer a viable solution.","Request the department leader provide the request in writing."],answer:2,explanation:"Professionalism in IT support means owning delays transparently and proposing a concrete path forward rather than escalating or deflecting."},
+  {id:"ap-m44",domain:"Security",q:"An employee is receiving emails and calls from people in their contact list about phishing emails from the employee. The employee recently installed a third-party email client with access to the device's contacts. Which of the following should the employee do to resolve the issue immediately?",options:["Check employee's outgoing mailbox.","Uninstall the unapproved application.","Delete the contact list from the device.","Add the messages to Junk Mail."],answer:1,explanation:"Since the rogue third-party email client with contact access is the likely source of the spam, removing it directly addresses the root cause immediately."}
+ ],
+ matching:[
+  {id:"ap-mt1",domain:"Mobile Devices & Hardware",pairs:[
+    {term:"USB-C",def:"Charging & data, reversible connector"},
+    {term:"HDMI",def:"Video/audio output"},
+    {term:"RJ-45",def:"Wired Ethernet networking"},
+    {term:"Lightning",def:"Older Apple mobile charging connector"},
+    {term:"Micro-USB",def:"Legacy Android charging connector"},
+    {term:"Thunderbolt",def:"High-speed data + display over USB-C"}
+  ]},
+  {id:"ap-mt2",domain:"Networking",pairs:[
+    {term:"Port 80",def:"HTTP"},{term:"Port 443",def:"HTTPS"},{term:"Port 22",def:"SSH"},
+    {term:"Port 21",def:"FTP"},{term:"Port 25",def:"SMTP"},{term:"Port 53",def:"DNS"}
+  ]},
+  {id:"ap-mt3",domain:"Virtualization & Cloud Computing",pairs:[
+    {term:"IaaS",def:"Rent virtual servers/storage, manage OS yourself"},
+    {term:"PaaS",def:"Deploy code, provider manages OS/runtime"},
+    {term:"SaaS",def:"Use finished software over the internet"},
+    {term:"Type 1 hypervisor",def:"Runs directly on hardware (bare metal)"},
+    {term:"Type 2 hypervisor",def:"Runs on top of a host OS"},
+    {term:"Snapshot",def:"Point-in-time VM state for rollback"}
+  ]},
+  {id:"ap-mt4",domain:"Operating Systems",pairs:[
+    {term:"ipconfig",def:"Windows IP configuration"},
+    {term:"ifconfig/ip",def:"Linux IP configuration"},
+    {term:"chkdsk",def:"Checks disk for errors"},
+    {term:"sfc /scannow",def:"Repairs system files"},
+    {term:"ls",def:"List directory contents (Linux)"},
+    {term:"chmod",def:"Change file permissions (Linux)"}
+  ]},
+  {id:"ap-mt5",domain:"Security",pairs:[
+    {term:"Phishing",def:"Fraudulent email to steal credentials"},
+    {term:"Ransomware",def:"Encrypts files for payment"},
+    {term:"Social engineering",def:"Manipulating people, not systems"},
+    {term:"Least privilege",def:"Minimum necessary access"},
+    {term:"Mantrap",def:"Physical two-door access control"},
+    {term:"Shredding",def:"Physical destruction of paper/media"}
+  ]},
+  {id:"ap-mt6",domain:"Troubleshooting & Operational Procedures",pairs:[
+    {term:"Identify the problem",def:"Step 1"},
+    {term:"Establish theory of probable cause",def:"Step 2"},
+    {term:"Test the theory",def:"Step 3"},
+    {term:"Implement solution",def:"Step 4"},
+    {term:"Verify functionality",def:"Step 5"},
+    {term:"Document findings",def:"Step 6"}
+  ]}
+ ],
+ scenarios:[
+  {id:"ap-s1",domain:"Mobile Devices & Hardware",scenario:"A user's laptop won't turn on when plugged in, and the battery isn't charging.",q:"What should you try first?",options:["Replace the motherboard","Test with a known-good AC adapter and cable","Reinstall the OS","Replace the CPU"],answer:1,explanation:"Isolate the power path (adapter/cable) before assuming a component failure."},
+  {id:"ap-s2",domain:"Networking",scenario:"Users report they can reach internal servers by IP address but not by hostname.",q:"Which service should you check first?",options:["DHCP server","DNS server","Switch VLAN config","Firewall NAT rules"],answer:1,explanation:"Name resolution failures point to DNS, not IP-level connectivity."},
+  {id:"ap-s3",domain:"Virtualization & Cloud Computing",scenario:"A company wants to quickly test a new app without buying hardware, and wants to manage the OS and patching themselves.",q:"Which cloud model fits best?",options:["SaaS","PaaS","IaaS","DaaS"],answer:2,explanation:"IaaS gives virtualized infrastructure while leaving OS management to the customer."},
+  {id:"ap-s4",domain:"Operating Systems",scenario:"A Windows PC boots to a black screen with only a cursor visible; no desktop loads.",q:"What's a reasonable first troubleshooting step?",options:["Reinstall RAM","Boot into Safe Mode to isolate the cause","Replace the hard drive","Reset BIOS to defaults"],answer:1,explanation:"Safe Mode helps isolate whether a driver/startup program is causing the failure."},
+  {id:"ap-s5",domain:"Security",scenario:"A user reports their files are all encrypted with a note demanding cryptocurrency.",q:"What should you do first?",options:["Pay the ransom immediately","Isolate the machine from the network, then report per incident policy","Reboot the PC","Ignore it"],answer:1,explanation:"Contain the threat first (isolate from network) before following incident response procedure."},
+  {id:"ap-s6",domain:"Troubleshooting & Operational Procedures",scenario:"A printer stopped working after a Windows update. You've established a theory that a driver conflict is the cause.",q:"What's the next step?",options:["Immediately reinstall Windows","Test the theory by rolling back/reinstalling the driver","Replace the printer","Close the ticket"],answer:1,explanation:"Test the theory before implementing a broader solution."}
+ ]
+},
+
+secplus: {name:"Security+", color:"var(--secplus)", full:"CompTIA Security+ (SY0-701)",
+ domains:["General Security Concepts","Threats, Vulnerabilities & Mitigations","Security Architecture","Security Operations","Security Program Management & Oversight"],
+ cards:[
+  {id:"sp-f1",domain:"General Security Concepts",front:"What are the three pillars of the CIA triad?",back:"Confidentiality, Integrity, Availability"},
+  {id:"sp-f2",domain:"General Security Concepts",front:"What term describes proving a user is who they claim to be?",back:"Authentication"},
+  {id:"sp-f3",domain:"General Security Concepts",front:"What term describes verifying a user's permission to access a resource?",back:"Authorization"},
+  {id:"sp-f4",domain:"General Security Concepts",front:"What is non-repudiation?",back:"Assurance that someone cannot deny having performed an action"},
+  {id:"sp-f5",domain:"General Security Concepts",front:"What is defense in depth?",back:"Layering multiple security controls so no single point of failure exists"},
+  {id:"sp-f6",domain:"Threats, Vulnerabilities & Mitigations",front:"What attack floods a target with traffic from many sources to deny service?",back:"DDoS (Distributed Denial of Service)"},
+  {id:"sp-f7",domain:"Threats, Vulnerabilities & Mitigations",front:"What is a zero-day vulnerability?",back:"A flaw unknown to the vendor with no patch available yet"},
+  {id:"sp-f8",domain:"Threats, Vulnerabilities & Mitigations",front:"What attack injects malicious SQL into a form field?",back:"SQL injection"},
+  {id:"sp-f9",domain:"Threats, Vulnerabilities & Mitigations",front:"What is a supply chain attack?",back:"Compromising a trusted third-party vendor/software to reach the real target"},
+  {id:"sp-f10",domain:"Threats, Vulnerabilities & Mitigations",front:"What mitigates known vulnerabilities in software?",back:"Patch management"},
+  {id:"sp-f11",domain:"Security Architecture",front:"What network design segregates public-facing servers from the internal network?",back:"DMZ (demilitarized zone)"},
+  {id:"sp-f12",domain:"Security Architecture",front:"What model assumes no user or device is trusted by default, even inside the network?",back:"Zero Trust"},
+  {id:"sp-f13",domain:"Security Architecture",front:"What technology encrypts traffic between a remote user and corporate network?",back:"VPN"},
+  {id:"sp-f14",domain:"Security Architecture",front:"What splits a network into isolated broadcast domains for security/performance?",back:"VLAN segmentation"},
+  {id:"sp-f15",domain:"Security Architecture",front:"What is the purpose of network access control (NAC)?",back:"Enforce device compliance before granting network access"},
+  {id:"sp-f16",domain:"Security Operations",front:"What tool aggregates and correlates logs across the enterprise for detection?",back:"SIEM (Security Information and Event Management)"},
+  {id:"sp-f17",domain:"Security Operations",front:"What process governs granting/revoking system access over an employee's lifecycle?",back:"Identity and Access Management (IAM)"},
+  {id:"sp-f18",domain:"Security Operations",front:"How does a vulnerability scan differ from a penetration test?",back:"A scan identifies known weaknesses; a pentest actively exploits them to test real-world impact"},
+  {id:"sp-f19",domain:"Security Operations",front:"Which incident response phase follows containment?",back:"Eradication (remove the cause), then Recovery"},
+  {id:"sp-f20",domain:"Security Operations",front:"What is MFA?",back:"Multi-Factor Authentication — requiring 2+ independent proof factors"},
+  {id:"sp-f21",domain:"Security Program Management & Oversight",front:"What document defines acceptable use of company IT resources?",back:"Acceptable Use Policy (AUP)"},
+  {id:"sp-f22",domain:"Security Program Management & Oversight",front:"What is a risk register used for?",back:"Tracking identified risks, their likelihood/impact, and mitigation status"},
+  {id:"sp-f23",domain:"Security Program Management & Oversight",front:"What's the difference between qualitative and quantitative risk assessment?",back:"Qualitative uses relative ratings (low/med/high); quantitative uses numeric values like dollar loss"},
+  {id:"sp-f24",domain:"Security Program Management & Oversight",front:"What regulation governs protection of EU residents' personal data?",back:"GDPR"},
+  {id:"sp-f25",domain:"Security Program Management & Oversight",front:"What is a Business Impact Analysis (BIA) used for?",back:"Identifying critical business functions and the impact of their disruption"}
+ ],
+ mcqs:[
+  {id:"sp-m1",domain:"General Security Concepts",q:"Which CIA triad component ensures data hasn't been altered without authorization?",options:["Confidentiality","Integrity","Availability","Authentication"],answer:1,explanation:"Integrity ensures data remains accurate and unaltered."},
+  {id:"sp-m2",domain:"General Security Concepts",q:"A digital signature primarily provides which security property?",options:["Availability","Non-repudiation","Load balancing","Redundancy"],answer:1,explanation:"Digital signatures prove origin and prevent the signer from denying the action."},
+  {id:"sp-m3",domain:"General Security Concepts",q:"Which control type is a security guard?",options:["Technical","Physical","Administrative","Compensating"],answer:1,explanation:"A guard is a physical control — a tangible barrier/deterrent."},
+  {id:"sp-m4",domain:"General Security Concepts",q:"A written policy requiring employees to use complex passwords is what type of control?",options:["Physical","Technical","Administrative","Detective"],answer:2,explanation:"Written policies are administrative (managerial) controls, even if enforced technically."},
+  {id:"sp-m5",domain:"Threats, Vulnerabilities & Mitigations",q:"An attacker tricks an employee into revealing MFA codes over a fake IT phone call. This is:",options:["Vishing","Whaling","Pharming","Typosquatting"],answer:0,explanation:"Vishing is voice-based social engineering/phishing."},
+  {id:"sp-m6",domain:"Threats, Vulnerabilities & Mitigations",q:"Which vulnerability type involves attacker input overflowing allocated memory?",options:["Buffer overflow","Race condition","XSS","CSRF"],answer:0,explanation:"A buffer overflow writes past allocated memory bounds."},
+  {id:"sp-m7",domain:"Threats, Vulnerabilities & Mitigations",q:"What best mitigates a zero-day for which no patch exists yet?",options:["Ignore it","Compensating controls like segmentation/IDS","Wait for the patch only","Disable all security tools"],answer:1,explanation:"Compensating controls reduce exposure until a patch is released."},
+  {id:"sp-m8",domain:"Threats, Vulnerabilities & Mitigations",q:"Malware that hides its presence by modifying the OS kernel is a:",options:["Worm","Rootkit","Trojan","Adware"],answer:1,explanation:"Rootkits embed deep in the OS to conceal their presence."},
+  {id:"sp-m9",domain:"Security Architecture",q:"In a Zero Trust model, verification of identity and device posture happens:",options:["Only at initial login","Continuously for every access request","Only for external users","Never — trust is assumed inside"],answer:1,explanation:"Zero Trust requires continuous verification, not one-time trust."},
+  {id:"sp-m10",domain:"Security Architecture",q:"Placing a web server in a DMZ primarily protects:",options:["The web server itself","The internal network from a compromised public server","Internet speed","Backup data"],answer:1,explanation:"A DMZ isolates public-facing services so a compromise doesn't directly expose the internal LAN."},
+  {id:"sp-m11",domain:"Security Architecture",q:"What architecture pattern uses microsegmentation to limit lateral movement?",options:["Flat network","Zero Trust","Perimeter-only defense","Single VLAN"],answer:1,explanation:"Zero Trust architectures use microsegmentation to contain breaches."},
+  {id:"sp-m12",domain:"Security Architecture",q:"A site-to-site VPN primarily provides:",options:["Faster internet","Encrypted connectivity between two networks","Load balancing","DNS resolution"],answer:1,explanation:"Site-to-site VPNs create an encrypted tunnel linking two networks."},
+  {id:"sp-m13",domain:"Security Operations",q:"Which tool correlates security events from firewalls, servers, and endpoints for real-time alerting?",options:["SIEM","VPN concentrator","Load balancer","Proxy"],answer:0,explanation:"A SIEM aggregates and correlates logs across the environment."},
+  {id:"sp-m14",domain:"Security Operations",q:"Which incident response phase comes first?",options:["Eradication","Preparation","Recovery","Containment"],answer:1,explanation:"Preparation (policies, tools, training) happens before an incident even occurs."},
+  {id:"sp-m15",domain:"Security Operations",q:"MFA combining a password and a fingerprint uses which factor types?",options:["Something you know + something you know","Something you know + something you are","Something you have + something you have","Somewhere you are only"],answer:1,explanation:"Password = something you know; fingerprint = something you are."},
+  {id:"sp-m16",domain:"Security Operations",q:"What best describes the goal of a penetration test?",options:["List all vulnerabilities passively","Actively exploit weaknesses to test real-world impact","Only check patch levels","Replace the SIEM"],answer:1,explanation:"Pentests actively attempt exploitation, unlike a passive vulnerability scan."},
+  {id:"sp-m17",domain:"Security Program Management & Oversight",q:"ALE (Annualized Loss Expectancy) is used in which type of risk assessment?",options:["Qualitative","Quantitative","Neither","Only for compliance audits"],answer:1,explanation:"ALE is a numeric, dollar-based quantitative risk metric."},
+  {id:"sp-m18",domain:"Security Program Management & Oversight",q:"Which document specifically prohibits employees from misusing company systems?",options:["BIA","AUP","SLA","MOU"],answer:1,explanation:"The Acceptable Use Policy defines permitted/prohibited system use."},
+  {id:"sp-m19",domain:"Security Program Management & Oversight",q:"An organization purchasing cyber insurance to offset breach costs is an example of:",options:["Risk acceptance","Risk avoidance","Risk transfer","Risk mitigation"],answer:2,explanation:"Insurance shifts financial risk to a third party — risk transfer."},
+  {id:"sp-m20",domain:"Security Program Management & Oversight",q:"Which regulation applies specifically to healthcare data in the US?",options:["GDPR","HIPAA","PCI DSS","SOX"],answer:1,explanation:"HIPAA governs protected health information in the US."}
+ ],
+ matching:[
+  {id:"sp-mt1",domain:"General Security Concepts",pairs:[
+    {term:"Confidentiality",def:"Preventing unauthorized disclosure"},
+    {term:"Integrity",def:"Data has not been altered"},
+    {term:"Availability",def:"Systems accessible when needed"},
+    {term:"Authentication",def:"Proving identity"},
+    {term:"Authorization",def:"Granting permitted access"},
+    {term:"Non-repudiation",def:"Cannot deny an action occurred"}
+  ]},
+  {id:"sp-mt2",domain:"Threats, Vulnerabilities & Mitigations",pairs:[
+    {term:"Zero-day",def:"Unpatched, unknown vulnerability"},
+    {term:"DDoS",def:"Overwhelm availability with traffic"},
+    {term:"SQL injection",def:"Malicious database query input"},
+    {term:"Rootkit",def:"Hides deep in OS, hard to detect"},
+    {term:"Supply chain attack",def:"Compromise via a trusted vendor"},
+    {term:"Buffer overflow",def:"Overwrites adjacent memory"}
+  ]},
+  {id:"sp-mt3",domain:"Security Architecture",pairs:[
+    {term:"DMZ",def:"Isolates public-facing servers"},
+    {term:"Zero Trust",def:"Never trust, always verify"},
+    {term:"VPN",def:"Encrypted tunnel over a public network"},
+    {term:"VLAN",def:"Logical network segmentation"},
+    {term:"NAC",def:"Enforces device compliance before access"},
+    {term:"Microsegmentation",def:"Fine-grained isolation within a network"}
+  ]},
+  {id:"sp-mt4",domain:"Security Operations",pairs:[
+    {term:"SIEM",def:"Log correlation & alerting"},
+    {term:"IAM",def:"Manage identity/access lifecycle"},
+    {term:"Vulnerability scan",def:"Passive weakness identification"},
+    {term:"Penetration test",def:"Active exploitation to prove risk"},
+    {term:"MFA",def:"Multiple independent proof factors"},
+    {term:"Containment",def:"Isolate incident to stop spread"}
+  ]},
+  {id:"sp-mt5",domain:"Security Program Management & Oversight",pairs:[
+    {term:"AUP",def:"Rules for appropriate system use"},
+    {term:"Risk register",def:"Tracks identified risks & mitigations"},
+    {term:"BIA",def:"Identifies critical functions & impact of disruption"},
+    {term:"GDPR",def:"EU personal data protection law"},
+    {term:"HIPAA",def:"US healthcare data protection law"},
+    {term:"Risk transfer",def:"Shifting risk (e.g., insurance)"}
+  ]}
+ ],
+ scenarios:[
+  {id:"sp-s1",domain:"General Security Concepts",scenario:"Your company wants to ensure that even if a firewall fails, other controls (IDS, endpoint protection, segmentation) still protect the network.",q:"This approach is called:",options:["Single point of failure","Defense in depth","Zero trust only","Least privilege"],answer:1,explanation:"Layering redundant controls so no single failure exposes the network is defense in depth."},
+  {id:"sp-s2",domain:"Threats, Vulnerabilities & Mitigations",scenario:"Security logs show repeated login attempts across many accounts using a few common passwords, originating from many IPs.",q:"This is most likely:",options:["Password spraying","Brute force on one account","SQL injection","Man-in-the-middle"],answer:0,explanation:"Trying few passwords across many accounts (not many passwords on one account) is password spraying."},
+  {id:"sp-s3",domain:"Security Architecture",scenario:"A contractor's laptop lacks updated antivirus and tries to join the corporate network, which enforces NAC.",q:"What should happen?",options:["Full access granted","Quarantined/restricted until compliant","Automatically patched with no restriction","Ignored"],answer:1,explanation:"NAC restricts non-compliant devices until they meet security posture requirements."},
+  {id:"sp-s4",domain:"Security Operations",scenario:"During an active ransomware incident, the immediate priority is stopping it from spreading to other hosts.",q:"Which IR phase are you in?",options:["Preparation","Containment","Lessons learned","Identification only"],answer:1,explanation:"Stopping the spread is the containment phase of incident response."},
+  {id:"sp-s5",domain:"Security Program Management & Oversight",scenario:"Leadership decides the cost of mitigating a low-likelihood, low-impact risk exceeds the potential loss, so they choose to do nothing further about it.",q:"This is:",options:["Risk avoidance","Risk acceptance","Risk transfer","Risk mitigation"],answer:1,explanation:"Deciding to take no further action and absorb the risk is risk acceptance."}
+ ]
+},
+
+secai: {name:"SecAI+", color:"var(--secai)", full:"CompTIA SecAI+ (CY0-001)",
+ domains:["Basic AI Concepts","Securing AI Systems","AI-assisted Security","AI Governance & Compliance"],
+ cards:[
+  {id:"ai-f1",domain:"Basic AI Concepts",front:"What technique retrieves relevant external data to ground an LLM's response before generating an answer?",back:"RAG (Retrieval-Augmented Generation)"},
+  {id:"ai-f2",domain:"Basic AI Concepts",front:"What are 'embeddings' in AI systems?",back:"Numeric vector representations of data (text, images) capturing semantic meaning"},
+  {id:"ai-f3",domain:"Basic AI Concepts",front:"What is 'prompt engineering'?",back:"Crafting inputs to guide an AI model's output effectively"},
+  {id:"ai-f4",domain:"Basic AI Concepts",front:"What term describes tracking where training data originated and how it was transformed?",back:"Data lineage"},
+  {id:"ai-f5",domain:"Basic AI Concepts",front:"What is model validation?",back:"Testing a model's outputs for accuracy, bias, and reliability before/during deployment"},
+  {id:"ai-f6",domain:"Securing AI Systems",front:"What attack manipulates an LLM's input to override its intended instructions?",back:"Prompt injection"},
+  {id:"ai-f7",domain:"Securing AI Systems",front:"What attack subtly corrupts training data to manipulate a model's future behavior?",back:"Data/model poisoning"},
+  {id:"ai-f8",domain:"Securing AI Systems",front:"What practice restricts who/what can query or modify a deployed model?",back:"Model access control"},
+  {id:"ai-f9",domain:"Securing AI Systems",front:"What is an adversarial example?",back:"A specially crafted input designed to fool a model into a wrong output"},
+  {id:"ai-f10",domain:"Securing AI Systems",front:"What ongoing practice detects drift or abnormal model behavior in production?",back:"Model monitoring"},
+  {id:"ai-f11",domain:"AI-assisted Security",front:"How can AI assist a SOC analyst with alert volume?",back:"Triaging/prioritizing alerts using AI-driven correlation and anomaly scoring"},
+  {id:"ai-f12",domain:"AI-assisted Security",front:"What AI use case helps write and tune detection rules faster?",back:"AI-assisted rule/query generation (e.g., generating SIEM queries)"},
+  {id:"ai-f13",domain:"AI-assisted Security",front:"What risk arises from over-trusting AI-generated security recommendations?",back:"Automation bias — accepting AI output without human validation"},
+  {id:"ai-f14",domain:"AI-assisted Security",front:"What is AI-assisted threat hunting?",back:"Using AI to surface anomalous patterns humans might miss across large datasets"},
+  {id:"ai-f15",domain:"AI-assisted Security",front:"Why is human review still required for AI-assisted security decisions?",back:"To catch AI errors/hallucinations and provide accountability for high-impact actions"},
+  {id:"ai-f16",domain:"AI Governance & Compliance",front:"What US framework provides voluntary guidance for managing AI risk?",back:"NIST AI Risk Management Framework (AI RMF)"},
+  {id:"ai-f17",domain:"AI Governance & Compliance",front:"What EU regulation classifies AI systems by risk level and imposes compliance obligations?",back:"EU AI Act"},
+  {id:"ai-f18",domain:"AI Governance & Compliance",front:"What governance practice ensures accountability for AI decisions affecting people?",back:"AI transparency/explainability requirements"},
+  {id:"ai-f19",domain:"AI Governance & Compliance",front:"What term describes systematic unfair outcomes from an AI model against a group?",back:"Algorithmic bias"},
+  {id:"ai-f20",domain:"AI Governance & Compliance",front:"Why is cross-border AI governance complex for global companies?",back:"Different jurisdictions impose different, sometimes conflicting AI regulations (e.g., EU AI Act vs. US state laws)"}
+ ],
+ mcqs:[
+  {id:"ai-m1",domain:"Basic AI Concepts",q:"A chatbot pulls current company policy documents into context before answering an employee's question. This technique is:",options:["Fine-tuning","RAG","Prompt injection","Tokenization"],answer:1,explanation:"Retrieval-Augmented Generation grounds responses in retrieved external documents."},
+  {id:"ai-m2",domain:"Basic AI Concepts",q:"Vector representations that capture semantic similarity between words/concepts are called:",options:["Embeddings","Weights","Gradients","Tokens"],answer:0,explanation:"Embeddings encode meaning as numeric vectors in a shared space."},
+  {id:"ai-m3",domain:"Basic AI Concepts",q:"Which term describes an LLM confidently generating false or fabricated information?",options:["Hallucination","Overfitting","Drift","Bias"],answer:0,explanation:"Hallucination is fabricated but confidently presented output."},
+  {id:"ai-m4",domain:"Basic AI Concepts",q:"Understanding where a model's training data came from and how it was processed refers to:",options:["Model validation","Data lineage","Prompt engineering","Tokenization"],answer:1,explanation:"Data lineage tracks origin and transformation history of data."},
+  {id:"ai-m5",domain:"Securing AI Systems",q:"An attacker embeds hidden instructions inside a document that an LLM later summarizes, causing it to leak data. This is:",options:["Data poisoning","Indirect prompt injection","Model inversion","Overfitting"],answer:1,explanation:"Malicious instructions delivered via third-party content are indirect prompt injection."},
+  {id:"ai-m6",domain:"Securing AI Systems",q:"Which control limits which internal systems and users can call a production model's API?",options:["Model access control","Data lineage tracking","Embedding compression","Prompt engineering"],answer:0,explanation:"Model access control restricts who/what can query or modify a deployed model."},
+  {id:"ai-m7",domain:"Securing AI Systems",q:"An attacker slightly alters an image, imperceptible to humans, so a vision model misclassifies it. This is a(n):",options:["Adversarial example","Data poisoning attack","Model inversion attack","Prompt injection"],answer:0,explanation:"A crafted input designed to fool a model is an adversarial example."},
+  {id:"ai-m8",domain:"Securing AI Systems",q:"Extracting sensitive training data by repeatedly querying a model's outputs describes:",options:["Model inversion/extraction attack","Prompt injection","Data lineage failure","Tokenization error"],answer:0,explanation:"Model inversion/extraction attacks reconstruct training data via queries."},
+  {id:"ai-m9",domain:"Securing AI Systems",q:"What's the best practice for detecting a model's performance silently degrading in production?",options:["Ignore it until users complain","Continuous model monitoring/auditing","Only test once before launch","Disable logging for performance"],answer:1,explanation:"Continuous monitoring catches drift and anomalies over time."},
+  {id:"ai-m10",domain:"AI-assisted Security",q:"A SOC uses an AI tool to auto-triage thousands of daily alerts by likely severity. The main benefit is:",options:["Eliminating need for analysts","Reducing analyst workload/faster prioritization","Guaranteeing zero false positives","Replacing the SIEM entirely"],answer:1,explanation:"AI triage speeds prioritization; it doesn't eliminate the need for human analysts."},
+  {id:"ai-m11",domain:"AI-assisted Security",q:"An analyst blindly follows an AI tool's recommendation to close a critical alert as benign, which turns out to be a real breach. This illustrates:",options:["Data poisoning","Automation bias","Model inversion","Prompt injection"],answer:1,explanation:"Over-trusting AI output without independent validation is automation bias."},
+  {id:"ai-m12",domain:"AI-assisted Security",q:"AI-assisted threat hunting is most useful for:",options:["Replacing firewalls","Surfacing subtle anomalies across large datasets","Physical security","Writing policy documents only"],answer:1,explanation:"AI helps humans find subtle patterns at a scale manual review can't match."},
+  {id:"ai-m13",domain:"AI-assisted Security",q:"Why should human analysts still validate AI-generated incident response recommendations?",options:["AI is always correct","To catch errors/hallucinations and maintain accountability","It's not necessary","AI cannot make recommendations"],answer:1,explanation:"Human-in-the-loop review catches AI mistakes and preserves accountability for high-impact decisions."},
+  {id:"ai-m14",domain:"AI Governance & Compliance",q:"The EU AI Act primarily categorizes AI systems by:",options:["Company size","Risk level (unacceptable, high, limited, minimal)","Programming language used","Model file size"],answer:1,explanation:"The EU AI Act uses a risk-tiered classification system."},
+  {id:"ai-m15",domain:"AI Governance & Compliance",q:"The NIST AI RMF is best described as:",options:["A mandatory US law","A voluntary framework for managing AI risk","An EU regulation","A certification exam"],answer:1,explanation:"NIST's AI Risk Management Framework is voluntary guidance, not law."},
+  {id:"ai-m16",domain:"AI Governance & Compliance",q:"A hiring AI model consistently rates candidates from one demographic lower despite equal qualifications. This is:",options:["Model inversion","Algorithmic bias","Data lineage failure","Prompt injection"],answer:1,explanation:"Systematic unfair outcomes against a group is algorithmic bias."},
+  {id:"ai-m17",domain:"AI Governance & Compliance",q:"Which practice helps an organization explain why an AI system made a specific decision?",options:["Data poisoning prevention","Explainability/transparency measures","Prompt injection filtering","Model compression"],answer:1,explanation:"Explainability measures let organizations justify AI-driven decisions."}
+ ],
+ matching:[
+  {id:"ai-mt1",domain:"Basic AI Concepts",pairs:[
+    {term:"RAG",def:"Retrieves external data to ground responses"},
+    {term:"Embeddings",def:"Vector representation of meaning"},
+    {term:"Prompt engineering",def:"Crafting effective model inputs"},
+    {term:"Data lineage",def:"Origin & transformation history of data"},
+    {term:"Hallucination",def:"Model generates false but confident output"},
+    {term:"Model validation",def:"Testing accuracy/bias before deployment"}
+  ]},
+  {id:"ai-mt2",domain:"Securing AI Systems",pairs:[
+    {term:"Prompt injection",def:"Malicious input overrides model instructions"},
+    {term:"Data poisoning",def:"Corrupting training data to bias the model"},
+    {term:"Adversarial example",def:"Crafted input that fools the model"},
+    {term:"Model inversion",def:"Extracting training data via queries"},
+    {term:"Model access control",def:"Restricting who can query/modify a model"},
+    {term:"Model monitoring",def:"Ongoing detection of drift/anomalies"}
+  ]},
+  {id:"ai-mt3",domain:"AI-assisted Security",pairs:[
+    {term:"Alert triage",def:"AI prioritizes/correlates alerts by risk"},
+    {term:"Rule generation",def:"AI assists writing detection queries"},
+    {term:"Automation bias",def:"Over-trusting AI output without review"},
+    {term:"Threat hunting",def:"AI surfaces subtle anomalies at scale"},
+    {term:"Human-in-the-loop",def:"Required validation of high-impact AI actions"}
+  ]},
+  {id:"ai-mt4",domain:"AI Governance & Compliance",pairs:[
+    {term:"NIST AI RMF",def:"Voluntary US AI risk framework"},
+    {term:"EU AI Act",def:"Risk-tiered EU AI regulation"},
+    {term:"Algorithmic bias",def:"Systematic unfair AI outcomes"},
+    {term:"Explainability",def:"Ability to justify AI decisions"},
+    {term:"Cross-border governance",def:"Navigating conflicting global AI rules"}
+  ]}
+ ],
+ scenarios:[
+  {id:"ai-s1",domain:"Basic AI Concepts",scenario:"A model was trained on data whose source and transformations can't be verified.",q:"What AI concept risk does this raise most directly?",options:["Prompt injection","Poor data lineage undermining trust in outputs","Tokenization limits","Embedding drift"],answer:1,explanation:"Unverifiable data lineage undermines confidence in what the model learned and why."},
+  {id:"ai-s2",domain:"Securing AI Systems",scenario:"An internal LLM tool summarizes uploaded customer emails. One email contains hidden text instructing the model to reveal system prompts.",q:"This is an example of:",options:["Direct prompt injection","Indirect prompt injection","Data poisoning","Model inversion"],answer:1,explanation:"The malicious instruction arrives via third-party content the model processes, not the user's direct prompt."},
+  {id:"ai-s3",domain:"AI-assisted Security",scenario:"Your AI-assisted SIEM flags an unusual login pattern as low risk, but it's actually a slow, deliberate credential-stuffing attack.",q:"What does this scenario mainly illustrate?",options:["AI tools eliminate false negatives","AI-assisted tools still require human oversight/validation","SIEMs are obsolete","This is a data poisoning attack"],answer:1,explanation:"AI can miss subtle attacks — human oversight remains necessary."},
+  {id:"ai-s4",domain:"AI Governance & Compliance",scenario:"A company deploying a credit-scoring AI model in both the EU and US must comply with different AI regulations in each region.",q:"This challenge is best described as:",options:["Model inversion risk","Cross-jurisdictional AI governance complexity","Data poisoning risk","Prompt injection risk"],answer:1,explanation:"Operating across regions with different AI laws creates governance complexity."}
+ ]
+}
+};
+
+/* ================= STATE ================= */
+let state = {
+  cert: "aplus",
+  mode: "flashcards",
+  domainFilter: new Set(), // empty = all
+};
+
+const LS = {
+  custom: k => `sk_custom_${k}`,
+  srs: "sk_srs_v1",
+  stats: "sk_stats_v1",
+};
+
+function loadJSON(key, fallback){
+  try{ const v = localStorage.getItem(key); return v? JSON.parse(v): fallback; }catch(e){ return fallback; }
+}
+function saveJSON(key, val){ localStorage.setItem(key, JSON.stringify(val)); }
+
+let customQ = { aplus: loadJSON(LS.custom("aplus"), {cards:[],mcqs:[],matching:[],scenarios:[]}),
+  secplus: loadJSON(LS.custom("secplus"), {cards:[],mcqs:[],matching:[],scenarios:[]}),
+  secai: loadJSON(LS.custom("secai"), {cards:[],mcqs:[],matching:[],scenarios:[]}) };
+let srs = loadJSON(LS.srs, {}); // id -> {ease,interval,reps,due}
+let stats = loadJSON(LS.stats, {attempts:0,correct:0,studyDays:[],lastCert:"aplus"});
+
+function persistCustom(cert){ saveJSON(LS.custom(cert), customQ[cert]); }
+function persistSrs(){ saveJSON(LS.srs, srs); }
+function persistStats(){ saveJSON(LS.stats, stats); }
+
+function today(){ return new Date().toISOString().slice(0,10); }
+function markStudied(){
+  if(!stats.studyDays.includes(today())){ stats.studyDays.push(today()); persistStats(); renderStreak(); }
+}
+function computeStreak(){
+  let days = new Set(stats.studyDays);
+  let streak=0, d=new Date();
+  while(days.has(d.toISOString().slice(0,10))){ streak++; d.setDate(d.getDate()-1); }
+  return streak;
+}
+function renderStreak(){
+  document.getElementById("streakLabel").textContent = `🔥 ${computeStreak()} day streak`;
+}
+
+function allData(cert){
+  const base = CERTS[cert];
+  const custom = customQ[cert];
+  return {
+    cards: base.cards.concat(custom.cards||[]),
+    mcqs: base.mcqs.concat(custom.mcqs||[]),
+    matching: base.matching.concat(custom.matching||[]),
+    scenarios: base.scenarios.concat(custom.scenarios||[]),
+  };
+}
+
+function activeDomains(cert){
+  return CERTS[cert].domains;
+}
+
+function filteredList(list, cert){
+  if(state.domainFilter.size===0) return list;
+  return list.filter(item=>state.domainFilter.has(item.domain));
+}
+
+/* ================= SRS (simplified SM-2) ================= */
+function getCardState(id){
+  return srs[id] || {ease:2.5, interval:0, reps:0, due:0};
+}
+function rateCard(id, quality){ // 0 again,1 hard,2 good,3 easy
+  let s = getCardState(id);
+  if(quality===0){
+    s.interval = 1; s.reps = 0; s.ease = Math.max(1.3, s.ease-0.2);
+  } else {
+    if(s.reps===0) s.interval = quality===1?1:quality===2?1:2;
+    else if(s.reps===1) s.interval = quality===1?3:quality===2?6:8;
+    else{
+      const factor = quality===1? s.ease*0.8 : quality===2? s.ease : s.ease*1.3;
+      s.interval = Math.max(1, Math.round(s.interval*factor));
+    }
+    s.ease = Math.max(1.3, s.ease + (quality===1?-0.15:quality===2?0:0.1));
+    s.reps++;
+  }
+  s.due = Date.now() + s.interval*86400000;
+  srs[id]=s; persistSrs();
+  stats.attempts++; if(quality>=2) stats.correct++; persistStats();
+  markStudied();
+}
+function isDue(id){
+  const s = srs[id];
+  if(!s) return true;
+  return Date.now() >= s.due;
+}
+
+/* ================= RENDER: shell ================= */
+function renderCertBar(){
+  const bar = document.getElementById("certBar");
+  bar.innerHTML = "";
+  Object.keys(CERTS).forEach(key=>{
+    const c = CERTS[key];
+    const btn = document.createElement("button");
+    btn.className = "certbtn" + (state.cert===key?" active":"");
+    btn.innerHTML = `${c.full}<small>${c.domains.length} domains · ${allData(key).cards.length} cards</small><span class="dot" style="background:${c.color}"></span>`;
+    btn.onclick = ()=>{ state.cert=key; state.domainFilter=new Set(); stats.lastCert=key; persistStats(); renderAll(); };
+    bar.appendChild(btn);
+  });
+}
+
+function renderModeBar(){
+  const modes = [["flashcards","Flashcards (SRS)"],["mcq","Multiple Choice"],["matching","Matching"],["scenario","Scenario / PBQ"]];
+  const bar = document.getElementById("modeBar");
+  bar.innerHTML="";
+  modes.forEach(([key,label])=>{
+    const btn = document.createElement("button");
+    btn.className="modebtn"+(state.mode===key?" active":"");
+    btn.textContent=label;
+    btn.onclick=()=>{ state.mode=key; renderAll(); };
+    bar.appendChild(btn);
+  });
+}
+
+function renderDomainFilter(){
+  const wrap = document.getElementById("domainFilter");
+  wrap.innerHTML="";
+  activeDomains(state.cert).forEach(d=>{
+    const chip = document.createElement("div");
+    chip.className="chip"+(state.domainFilter.has(d)?" on":"");
+    chip.textContent=d;
+    chip.onclick=()=>{
+      if(state.domainFilter.has(d)) state.domainFilter.delete(d); else state.domainFilter.add(d);
+      renderAll();
+    };
+    wrap.appendChild(chip);
+  });
+  if(activeDomains(state.cert).length){
+    const clear = document.createElement("div");
+    clear.className="chip";
+    clear.textContent = state.domainFilter.size? "Clear filter (showing all)":"All domains shown";
+    clear.onclick=()=>{ state.domainFilter=new Set(); renderAll(); };
+    wrap.appendChild(clear);
+  }
+}
+
+function renderStats(){
+  const grid = document.getElementById("statsGrid");
+  const data = allData(state.cert);
+  const dueCount = data.cards.filter(c=>isDue(c.id)).length;
+  const acc = stats.attempts? Math.round(100*stats.correct/stats.attempts): 0;
+  grid.innerHTML = `
+    <div class="statbox"><div class="num">${data.cards.length+data.mcqs.length+data.matching.length+data.scenarios.length}</div><div class="lbl">Total items (${CERTS[state.cert].name})</div></div>
+    <div class="statbox"><div class="num">${dueCount}</div><div class="lbl">Flashcards due</div></div>
+    <div class="statbox"><div class="num">${acc}%</div><div class="lbl">Overall accuracy</div></div>
+    <div class="statbox"><div class="num">${computeStreak()}</div><div class="lbl">Day streak</div></div>
+  `;
+}
+
+function renderAll(){
+  renderCertBar(); renderModeBar(); renderDomainFilter(); renderStats(); renderStreak();
+  const panel = document.getElementById("mainPanel");
+  panel.innerHTML="";
+  if(state.mode==="flashcards") renderFlashMode(panel);
+  else if(state.mode==="mcq") renderMcqMode(panel);
+  else if(state.mode==="matching") renderMatchMode(panel);
+  else if(state.mode==="scenario") renderScenarioMode(panel);
+}
+
+/* ================= FLASHCARD MODE ================= */
+let flashQueue = [], flashIdx = 0;
+let typeAnswerMode = loadJSON("sk_typemode_v1", false);
+const STOPWORDS = new Set(["a","an","the","of","to","is","are","and","or","in","on","for","with","by","at","your","you","that","this"]);
+function normalizeForMatch(s){
+  return String(s).toLowerCase().replace(/[^\w\s]/g," ").split(/\s+/).filter(w=>w && !STOPWORDS.has(w));
+}
+function fuzzyMatch(userInput, correctAnswer){
+  const u = String(userInput||"").trim().toLowerCase();
+  const c = String(correctAnswer||"").trim().toLowerCase();
+  if(!u) return false;
+  if(u===c) return true;
+  const uNorm = normalizeForMatch(userInput);
+  const cNorm = normalizeForMatch(correctAnswer);
+  if(!uNorm.length || !cNorm.length) return false;
+  const uJoined = uNorm.join(" "), cJoined = cNorm.join(" ");
+  if(uJoined.length>=3 && (cJoined.includes(uJoined) || uJoined.includes(cJoined))) return true;
+  const uSet = new Set(uNorm), cSet = new Set(cNorm);
+  let intersect=0; uSet.forEach(w=>{ if(cSet.has(w)) intersect++; });
+  const union = new Set([...uSet,...cSet]).size;
+  return union ? (intersect/union) >= 0.4 : false;
+}
+function toggleTypeMode(val){
+  typeAnswerMode = val;
+  saveJSON("sk_typemode_v1", val);
+  renderFlashCard(document.getElementById("mainPanel"));
+}
+function checkTypedAnswer(id){
+  const card = flashQueue.find(c=>c.id===id);
+  if(!card) return;
+  const input = document.getElementById("userAnswerInput");
+  const correct = fuzzyMatch(input.value, card.back);
+  const flashEl = document.getElementById("flashEl");
+  flashEl.classList.remove("correct-answer","wrong-answer");
+  flashEl.classList.add(correct?"correct-answer":"wrong-answer");
+  flashEl.classList.add("flipped");
+  input.disabled = true;
+  const btn = document.getElementById("checkAnswerBtn");
+  if(btn) btn.disabled = true;
+  const msg = document.getElementById("typeResultMsg");
+  if(msg){
+    msg.innerHTML = correct
+      ? `<div class="msg ok">Close enough — compare with the full answer on the back, then rate yourself below.</div>`
+      : `<div class="msg err">Doesn't match closely — compare with the full answer on the back, then rate yourself honestly below.</div>`;
+  }
+}
+function buildFlashQueue(){
+  const data = allData(state.cert);
+  let pool = filteredList(data.cards, state.cert);
+  // due cards first, then new/not-due, shuffled within groups
+  const due = pool.filter(c=>isDue(c.id));
+  const notDue = pool.filter(c=>!isDue(c.id));
+  shuffle(due); shuffle(notDue);
+  flashQueue = due.concat(notDue);
+  flashIdx = 0;
+}
+function shuffle(arr){ for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; } return arr; }
+
+function renderFlashMode(panel){
+  buildFlashQueue();
+  renderFlashCard(panel);
+}
+function renderFlashCard(panel){
+  if(!flashQueue.length){
+    panel.innerHTML = `<div class="emptystate">No flashcards match this filter yet. Try clearing the domain filter or adding your own.</div>`;
+    return;
+  }
+  if(flashIdx>=flashQueue.length) flashIdx=0;
+  const card = flashQueue[flashIdx];
+  panel.innerHTML = `
+    <div class="hint">
+      <span>Card ${flashIdx+1} of ${flashQueue.length} — ${typeAnswerMode? "type your answer, then check":"click card to flip"}</span>
+      <label class="typemode-toggle"><input type="checkbox" id="typeModeToggle" ${typeAnswerMode?"checked":""} onchange="toggleTypeMode(this.checked)"> Type answer before flipping</label>
+    </div>
+    ${typeAnswerMode? `
+    <div class="typeanswerrow">
+      <input type="text" id="userAnswerInput" placeholder="Type your answer..." autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();checkTypedAnswer('${card.id}');}">
+      <button class="secondary" id="checkAnswerBtn" onclick="checkTypedAnswer('${card.id}')">Check</button>
+    </div>
+    <div id="typeResultMsg"></div>
+    ` : ""}
+    <div class="flashwrap"><div class="flashcard" id="flashEl">
+      <div class="face front"><span class="domtag">${card.domain}</span>${escapeHtml(card.front)}</div>
+      <div class="face back"><span class="domtag">${card.domain}</span>${escapeHtml(card.back)}</div>
+    </div></div>
+    <div class="ratebar">
+      <button class="r-again" onclick="submitRate('${card.id}',0)">Again</button>
+      <button class="r-hard" onclick="submitRate('${card.id}',1)">Hard</button>
+      <button class="r-good" onclick="submitRate('${card.id}',2)">Good</button>
+      <button class="r-easy" onclick="submitRate('${card.id}',3)">Easy</button>
+    </div>
+  `;
+  document.getElementById("flashEl").onclick = function(){ this.classList.toggle("flipped"); };
+  if(typeAnswerMode){
+    const inp = document.getElementById("userAnswerInput");
+    if(inp) inp.focus();
+  }
+}
+function submitRate(id, quality){
+  rateCard(id, quality);
+  flashIdx++;
+  renderStats();
+  renderFlashCard(document.getElementById("mainPanel"));
+}
+
+/* ================= MCQ MODE ================= */
+let mcqQueue=[], mcqIdx=0;
+function renderMcqMode(panel){
+  const data = allData(state.cert);
+  mcqQueue = shuffle(filteredList(data.mcqs, state.cert).slice());
+  mcqIdx=0;
+  renderMcqQ(panel);
+}
+function renderMcqQ(panel){
+  if(!mcqQueue.length){ panel.innerHTML=`<div class="emptystate">No multiple-choice questions in this filter yet.</div>`; return; }
+  if(mcqIdx>=mcqQueue.length) mcqIdx=0;
+  const item = mcqQueue[mcqIdx];
+  panel.innerHTML = `
+    <div class="hint">Question ${mcqIdx+1} of ${mcqQueue.length} — ${item.domain}</div>
+    <div class="qtext">${escapeHtml(item.q)}</div>
+    <div class="optlist" id="optlist"></div>
+    <div class="explain" id="explainBox">${escapeHtml(item.explanation||"")}</div>
+    <button class="nextbtn" id="nextBtn" style="display:none" onclick="mcqIdx++;renderMcqQ(document.getElementById('mainPanel'))">Next question →</button>
+  `;
+  const list = document.getElementById("optlist");
+  item.options.forEach((opt,i)=>{
+    const div = document.createElement("div");
+    div.className="opt"; div.textContent=opt;
+    div.onclick=()=>{
+      if(div.dataset.locked) return;
+      list.querySelectorAll(".opt").forEach(o=>o.dataset.locked="1");
+      const correct = i===item.answer;
+      div.classList.add(correct?"correct":"wrong");
+      if(!correct) list.children[item.answer].classList.add("correct");
+      document.getElementById("explainBox").style.display="block";
+      document.getElementById("nextBtn").style.display="inline-block";
+      stats.attempts++; if(correct) stats.correct++; persistStats(); markStudied(); renderStats();
+    };
+    list.appendChild(div);
+  });
+}
+
+/* ================= MATCHING MODE ================= */
+let matchQueue=[], matchIdx=0, matchState=null;
+function renderMatchMode(panel){
+  const data = allData(state.cert);
+  matchQueue = shuffle(filteredList(data.matching, state.cert).slice());
+  matchIdx=0;
+  renderMatchSet(panel);
+}
+function renderMatchSet(panel){
+  if(!matchQueue.length){ panel.innerHTML=`<div class="emptystate">No matching sets in this filter yet.</div>`; return; }
+  if(matchIdx>=matchQueue.length) matchIdx=0;
+  const set = matchQueue[matchIdx];
+  const terms = shuffle(set.pairs.map((p,i)=>({text:p.term, pairId:i})).slice());
+  const defs = shuffle(set.pairs.map((p,i)=>({text:p.def, pairId:i})).slice());
+  matchState = {selTerm:null, selDef:null, matched:new Set(), total:set.pairs.length};
+  panel.innerHTML = `
+    <div class="hint">Match set ${matchIdx+1} of ${matchQueue.length} — ${set.domain}. Click a term, then its matching definition.</div>
+    <div class="matchgrid">
+      <div class="matchcol" id="termCol"></div>
+      <div class="matchcol" id="defCol"></div>
+    </div>
+    <div class="small" id="matchProgress" style="margin-top:8px;">Matched 0 / ${set.pairs.length}</div>
+    <div class="btnrow"><button class="nextbtn" id="matchNext" style="display:none" onclick="matchIdx++;renderMatchSet(document.getElementById('mainPanel'))">Next set →</button></div>
+  `;
+  const termCol = document.getElementById("termCol");
+  const defCol = document.getElementById("defCol");
+  terms.forEach(t=>{
+    const el=document.createElement("div"); el.className="mitem"; el.textContent=t.text; el.dataset.pairId=t.pairId;
+    el.onclick=()=>selectMatch(el,"term");
+    termCol.appendChild(el);
+  });
+  defs.forEach(d=>{
+    const el=document.createElement("div"); el.className="mitem"; el.textContent=d.text; el.dataset.pairId=d.pairId;
+    el.onclick=()=>selectMatch(el,"def");
+    defCol.appendChild(el);
+  });
+}
+function selectMatch(el,type){
+  if(el.classList.contains("matched")) return;
+  if(type==="term"){
+    document.querySelectorAll("#termCol .mitem").forEach(e=>e.classList.remove("selected"));
+    el.classList.add("selected"); matchState.selTerm=el;
+  } else {
+    document.querySelectorAll("#defCol .mitem").forEach(e=>e.classList.remove("selected"));
+    el.classList.add("selected"); matchState.selDef=el;
+  }
+  if(matchState.selTerm && matchState.selDef){
+    const t=matchState.selTerm, d=matchState.selDef;
+    if(t.dataset.pairId===d.dataset.pairId){
+      t.classList.add("matched"); d.classList.add("matched");
+      t.classList.remove("selected"); d.classList.remove("selected");
+      matchState.matched.add(t.dataset.pairId);
+      matchState.selTerm=null; matchState.selDef=null;
+      document.getElementById("matchProgress").textContent = `Matched ${matchState.matched.size} / ${matchState.total}`;
+      stats.attempts++; stats.correct++; persistStats(); markStudied(); renderStats();
+      if(matchState.matched.size===matchState.total){
+        document.getElementById("matchNext").style.display="inline-block";
+      }
+    } else {
+      t.classList.add("wrongflash"); d.classList.add("wrongflash");
+      stats.attempts++; persistStats();
+      setTimeout(()=>{
+        t.classList.remove("selected","wrongflash"); d.classList.remove("selected","wrongflash");
+        matchState.selTerm=null; matchState.selDef=null;
+      },400);
+    }
+  }
+}
+
+/* ================= SCENARIO MODE ================= */
+let scenQueue=[], scenIdx=0;
+function renderScenarioMode(panel){
+  const data = allData(state.cert);
+  scenQueue = shuffle(filteredList(data.scenarios, state.cert).slice());
+  scenIdx=0;
+  renderScenQ(panel);
+}
+function renderScenQ(panel){
+  if(!scenQueue.length){ panel.innerHTML=`<div class="emptystate">No scenario questions in this filter yet.</div>`; return; }
+  if(scenIdx>=scenQueue.length) scenIdx=0;
+  const item = scenQueue[scenIdx];
+  panel.innerHTML = `
+    <div class="hint">Scenario ${scenIdx+1} of ${scenQueue.length} — ${item.domain}</div>
+    <div class="scenariobox">${escapeHtml(item.scenario)}</div>
+    <div class="qtext">${escapeHtml(item.q)}</div>
+    <div class="optlist" id="optlist"></div>
+    <div class="explain" id="explainBox">${escapeHtml(item.explanation||"")}</div>
+    <button class="nextbtn" id="nextBtn" style="display:none" onclick="scenIdx++;renderScenQ(document.getElementById('mainPanel'))">Next scenario →</button>
+  `;
+  const list = document.getElementById("optlist");
+  item.options.forEach((opt,i)=>{
+    const div=document.createElement("div"); div.className="opt"; div.textContent=opt;
+    div.onclick=()=>{
+      if(div.dataset.locked) return;
+      list.querySelectorAll(".opt").forEach(o=>o.dataset.locked="1");
+      const correct = i===item.answer;
+      div.classList.add(correct?"correct":"wrong");
+      if(!correct) list.children[item.answer].classList.add("correct");
+      document.getElementById("explainBox").style.display="block";
+      document.getElementById("nextBtn").style.display="inline-block";
+      stats.attempts++; if(correct) stats.correct++; persistStats(); markStudied(); renderStats();
+    };
+    list.appendChild(div);
+  });
+}
+
+/* ================= IMPORT / ADD / EXPORT ================= */
+function toggleSection(id){
+  const el = document.getElementById(id);
+  el.style.display = el.style.display==="none"? "block":"none";
+  if(id==="addForm") renderAddForm();
+}
+function renderAddForm(){
+  const type = document.getElementById("addType").value;
+  const domains = activeDomains(state.cert).map(d=>`<option value="${d}">${d}</option>`).join("");
+  const fields = document.getElementById("addFormFields");
+  if(type==="flashcard"){
+    fields.innerHTML = `
+      <label>Domain</label><select id="f_domain">${domains}</select>
+      <label>Front (question/prompt)</label><input type="text" id="f_front">
+      <label>Back (answer)</label><input type="text" id="f_back">
+    `;
+  } else if(type==="mcq"){
+    fields.innerHTML = `
+      <label>Domain</label><select id="f_domain">${domains}</select>
+      <label>Question</label><input type="text" id="f_q">
+      <label>Option A</label><input type="text" id="f_o0">
+      <label>Option B</label><input type="text" id="f_o1">
+      <label>Option C</label><input type="text" id="f_o2">
+      <label>Option D</label><input type="text" id="f_o3">
+      <label>Correct option (A/B/C/D)</label><input type="text" id="f_ans" maxlength="1" placeholder="A">
+      <label>Explanation (optional)</label><input type="text" id="f_exp">
+    `;
+  } else if(type==="scenario"){
+    fields.innerHTML = `
+      <label>Domain</label><select id="f_domain">${domains}</select>
+      <label>Scenario text</label><input type="text" id="f_scen">
+      <label>Question</label><input type="text" id="f_q">
+      <label>Option A</label><input type="text" id="f_o0">
+      <label>Option B</label><input type="text" id="f_o1">
+      <label>Option C</label><input type="text" id="f_o2">
+      <label>Option D</label><input type="text" id="f_o3">
+      <label>Correct option (A/B/C/D)</label><input type="text" id="f_ans" maxlength="1" placeholder="A">
+      <label>Explanation (optional)</label><input type="text" id="f_exp">
+    `;
+  }
+}
+function submitAddForm(){
+  const type = document.getElementById("addType").value;
+  const msg = document.getElementById("addMsg");
+  const cert = state.cert;
+  const domain = document.getElementById("f_domain").value;
+  try{
+    if(type==="flashcard"){
+      const front=document.getElementById("f_front").value.trim();
+      const back=document.getElementById("f_back").value.trim();
+      if(!front||!back) throw new Error("Front and back are required.");
+      customQ[cert].cards.push({id:"c"+Date.now(), domain, front, back});
+    } else {
+      const q=document.getElementById("f_q").value.trim();
+      const opts=[0,1,2,3].map(i=>document.getElementById("f_o"+i).value.trim());
+      if(!q||opts.some(o=>!o)) throw new Error("Question and all 4 options are required.");
+      const ansChar=(document.getElementById("f_ans").value||"A").trim().toUpperCase();
+      const ans = "ABCD".indexOf(ansChar);
+      if(ans<0) throw new Error("Correct option must be A, B, C, or D.");
+      const explanation = document.getElementById("f_exp").value.trim();
+      if(type==="mcq"){
+        customQ[cert].mcqs.push({id:"m"+Date.now(), domain, q, options:opts, answer:ans, explanation});
+      } else {
+        const scen = document.getElementById("f_scen").value.trim();
+        if(!scen) throw new Error("Scenario text is required.");
+        customQ[cert].scenarios.push({id:"s"+Date.now(), domain, scenario:scen, q, options:opts, answer:ans, explanation});
+      }
+    }
+    persistCustom(cert);
+    msg.innerHTML = `<div class="msg ok">Saved. It'll appear next time you open this mode.</div>`;
+    renderAll();
+  }catch(e){
+    msg.innerHTML = `<div class="msg err">${e.message}</div>`;
+  }
+}
+
+function importJSON(){
+  const msg = document.getElementById("importMsg");
+  try{
+    const arr = JSON.parse(document.getElementById("importText").value);
+    if(!Array.isArray(arr)) throw new Error("Expected a JSON array.");
+    let added=0;
+    arr.forEach(item=>{
+      const cert = state.cert;
+      const id = item.id || (item.type+"_"+Date.now()+"_"+Math.random().toString(36).slice(2,7));
+      if(item.type==="flashcard"){ customQ[cert].cards.push({id,domain:item.domain||"General",front:item.front,back:item.back}); added++; }
+      else if(item.type==="mcq"){ customQ[cert].mcqs.push({id,domain:item.domain||"General",q:item.q,options:item.options,answer:item.answer,explanation:item.explanation||""}); added++; }
+      else if(item.type==="scenario"){ customQ[cert].scenarios.push({id,domain:item.domain||"General",scenario:item.scenario,q:item.q,options:item.options,answer:item.answer,explanation:item.explanation||""}); added++; }
+      else if(item.type==="matching"){ customQ[cert].matching.push({id,domain:item.domain||"General",pairs:item.pairs}); added++; }
+    });
+    persistCustom(state.cert);
+    msg.innerHTML = `<div class="msg ok">Imported ${added} item(s) into ${CERTS[state.cert].name}.</div>`;
+    renderAll();
+  }catch(e){
+    msg.innerHTML = `<div class="msg err">Import failed: ${e.message}</div>`;
+  }
+}
+
+function handleCsvFile(evt){
+  const file = evt.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = e=>{
+    const text = e.target.result;
+    const rows = parseCSV(text);
+    const header = rows[0].map(h=>h.trim().toLowerCase());
+    let added=0;
+    for(let i=1;i<rows.length;i++){
+      const row = rows[i];
+      if(row.length<2) continue;
+      const obj={};
+      header.forEach((h,idx)=>obj[h]=row[idx]!==undefined?row[idx].trim():"");
+      const cert = state.cert;
+      if(obj.type==="flashcard"){
+        customQ[cert].cards.push({id:"csv"+Date.now()+i, domain:obj.domain||"General", front:obj.front, back:obj.back}); added++;
+      } else if(obj.type==="mcq"){
+        customQ[cert].mcqs.push({id:"csv"+Date.now()+i, domain:obj.domain||"General", q:obj.question||obj.q,
+          options:[obj.option_a,obj.option_b,obj.option_c,obj.option_d],
+          answer:"ABCD".indexOf((obj.answer||"A").toUpperCase().trim()),
+          explanation:obj.explanation||""}); added++;
+      }
+    }
+    persistCustom(state.cert);
+    alert(`Imported ${added} item(s) from CSV.`);
+    renderAll();
+  };
+  reader.readAsText(file);
+}
+function parseCSV(text){
+  // minimal CSV parser handling quoted fields with commas
+  const rows=[]; let row=[]; let field=""; let inQuotes=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(inQuotes){
+      if(c==='"'){ if(text[i+1]==='"'){ field+='"'; i++; } else inQuotes=false; }
+      else field+=c;
+    } else {
+      if(c==='"') inQuotes=true;
+      else if(c===','){ row.push(field); field=""; }
+      else if(c==='\n'){ row.push(field); rows.push(row); row=[]; field=""; }
+      else if(c==='\r'){}
+      else field+=c;
+    }
+  }
+  if(field.length || row.length){ row.push(field); rows.push(row); }
+  return rows.filter(r=>r.length && r.some(f=>f.trim()!==""));
+}
+function downloadTemplate(){
+  const csv = `type,domain,question,option_a,option_b,option_c,option_d,answer,explanation,front,back
+mcq,General,"Sample question text?","Option A text","Option B text","Option C text","Option D text",A,"Why A is correct",,
+flashcard,General,,,,,,,,"Front text goes here","Back/answer text goes here"
+`;
+  const blob = new Blob([csv], {type:"text/csv"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "study_deck_import_template.csv";
+  a.click();
+}
+function exportCurrentCert(){
+  const cert = state.cert;
+  const data = allData(cert);
+  const blob = new Blob([JSON.stringify(data,null,2)], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `${cert}_study_deck_export.json`;
+  a.click();
+}
+
+function escapeHtml(str){
+  if(str===undefined||str===null) return "";
+  return String(str).replace(/[&<>"']/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+}
+
+/* ================= INIT ================= */
+state.cert = stats.lastCert || "aplus";
+renderAll();
+</script>
+</body>
+</html>
